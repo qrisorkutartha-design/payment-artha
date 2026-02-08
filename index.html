@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT ARTHA - Metode Pembayaran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 50px 50px,
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 50px 50px;
+            z-index: -1;
+        }
+        
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffffff, #aaaaaa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffffff;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .logo-subtext {
+            font-size: 1rem;
+            letter-spacing: 8px;
+            color: #aaaaaa;
+            margin-top: -5px;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* QRIS Section */
+        .qris-section {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title i {
+            color: #ffffff;
+        }
+        
+        .qris-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        
+        .qris-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: #111111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .qris-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .qris-instruction {
+            text-align: center;
+            color: #cccccc;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .instruction-steps {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .instruction-steps ol {
+            padding-left: 20px;
+        }
+        
+        .instruction-steps li {
+            margin-bottom: 10px;
+            color: #dddddd;
+        }
+        
+        /* Dana Section */
+        .dana-section {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dana-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .dana-details {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .dana-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00a0e3, #0077b5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 160, 227, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: monospace;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #333333, #000000);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-weight: 600;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .copy-btn:hover {
+            background: linear-gradient(135deg, #444444, #111111);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .note-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .note-box h4 {
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .note-box p {
+            color: #bbbbbb;
+            line-height: 1.7;
+        }
+        
+        /* Info Panel */
+        .info-panel {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .info-card i {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-card h4 {
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-card p {
+            color: #bbbbbb;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888888;
+            font-size: 0.9rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #bbbbbb;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(30, 30, 30, 0.95);
+            color: #ffffff;
+            padding: 18px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ffffff;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification i {
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .payment-number {
+                font-size: 1.4rem;
+                padding: 15px;
+            }
+            
+            .qris-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .qris-image {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .payment-number {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-bg"></div>
+            <div class="brand">
+                <div class="logo">
+                    <i class="fas fa-credit-card" style="font-size: 2.5rem; color: #000;"></i>
+                </div>
+                <div>
+                    <h1 class="logo-text">PAYMENT ARTHA</h1>
+                    <div class="logo-subtext">PAYMENT GATEWAY</div>
+                </div>
+            </div>
+            <p class="tagline">
+                Layanan pembayaran digital yang aman, cepat, dan terpercaya. 
+                Transaksi Anda dilindungi dengan sistem keamanan terkini.
+            </p>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- QRIS Section -->
+            <section class="qris-section">
+                <h2 class="section-title">
+                    <i class="fas fa-qrcode"></i> QRIS PAYMENT
+                </h2>
+                <div class="qris-container">
+                    <div class="qris-image">
+                        <img src="https://cdn.discordapp.com/attachments/1395738441651716170/1470018513593831589/IMG-20260207-WA0260.jpg" alt="QRIS Payment ARTHA">
+                    </div>
+                    <p class="qris-instruction">
+                        Scan kode QR di atas menggunakan aplikasi e-wallet atau mobile banking Anda untuk melakukan pembayaran.
+                    </p>
+                    <div class="instruction-steps">
+                        <h4><i class="fas fa-list-ol"></i> Cara Pembayaran:</h4>
+                        <ol>
+                            <li>Buka aplikasi e-wallet atau mobile banking Anda</li>
+                            <li>Pilih menu "Scan QR" atau "Bayar dengan QR"</li>
+                            <li>Arahkan kamera ke kode QR di atas</li>
+                            <li>Masukkan nominal pembayaran</li>
+                            <li>Konfirmasi dan selesaikan transaksi</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Dana Section -->
+            <section class="dana-section">
+                <h2 class="section-title">
+                    <i class="fas fa-wallet"></i> DANA PAYMENT
+                </h2>
+                <div class="dana-container">
+                    <div class="dana-details">
+                        <div class="dana-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <p>Transfer ke nomor DANA berikut:</p>
+                        <div class="payment-number" id="dana-number">085941317205</div>
+                        <p>Gunakan nomor di atas untuk pembayaran via DANA</p>
+                        <button class="copy-btn" onclick="copyToClipboard('dana-number')">
+                            <i class="fas fa-copy"></i> SALIN NOMOR DANA
+                        </button>
+                    </div>
+                    
+                    <div class="note-box">
+                        <h4><i class="fas fa-info-circle"></i> Catatan Penting:</h4>
+                        <p>Setelah melakukan transfer, harap simpan bukti pembayaran dan kirimkan ke admin untuk konfirmasi. Pesanan akan diproses dalam waktu 1x24 jam setelah pembayaran diverifikasi.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Info Panel -->
+        <section class="info-panel">
+            <h2 class="section-title">
+                <i class="fas fa-shield-alt"></i> KEAMANAN & DUKUNGAN
+            </h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-lock"></i>
+                    <h4>Transaksi Aman</h4>
+                    <p>Semua transaksi dilindungi dengan enkripsi SSL 256-bit dan sistem keamanan berlapis.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Proses Cepat</h4>
+                    <p>Pembayaran diproses secara instan, konfirmasi otomatis dalam hitungan detik.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>Dukungan 24/7</h4>
+                    <p>Tim customer service siap membantu Anda kapan saja melalui live chat dan telepon.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Garansi 100%</h4>
+                    <p>Uang kembali garansi jika terjadi masalah pada proses transaksi pembayaran.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">ARTHA</div>
+            <p>Layanan Pembayaran Digital Terpercaya</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>support@paymentartha.id</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+62 21 1234 5678</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Buka 24 Jam / 7 Hari</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px;">&copy; 2024 PAYMENT ARTHA. Semua hak dilindungi undang-undang.</p>
+        </footer>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <div>
+                <strong>Berhasil Disalin!</strong>
+                <p>Nomor telah disalin ke clipboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const textToCopy = element.textContent.trim();
+            
+            // Menggunakan Clipboard API modern
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showNotification();
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+                // Fallback untuk browser lama
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                showNotification();
+            });
+        }
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            // Sembunyikan notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Efek animasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animasi untuk elemen header
+            const headerElements = document.querySelectorAll('.brand, .tagline');
+            headerElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.8s, transform 0.8s';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+            
+            // Animasi untuk konten utama
+            const sections = document.querySelectorAll('.qris-section, .dana-section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateX(' + (index % 2 === 0 ? '-30px' : '30px') + ')';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.6s, transform 0.6s';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateX(0)';
+                }, 500 + (300 * index));
+            });
+            
+            // Animasi untuk info cards
+            const infoCards = document.querySelectorAll('.info-card');
+            infoCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 1000 + (100 * index));
+            });
+        });
+        
+        // Efek hover untuk QRIS image
+        const qrisImage = document.querySelector('.qris-image');
+        if (qrisImage) {
+            qrisImage.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.03)';
+                this.style.transition = 'transform 0.3s';
+            });
+            
+            qrisImage.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+</body>
+</html>
